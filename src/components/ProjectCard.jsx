@@ -69,6 +69,17 @@ export default function ProjectCard({ project }) {
             {project.tech.map((t) => <span key={t}>{t}</span>)}
           </div>
           <div className="project-links">
+            {project.paperUrl && (
+              <a
+                href={project.paperUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-source project-source-paper"
+              >
+                <Icon name="file" size={12} />
+                Paper
+              </a>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}

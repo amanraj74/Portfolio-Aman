@@ -86,6 +86,34 @@ export default function ExperienceTimeline({ items, variant = 'full' }) {
               ) : (
                 <p className="exp-desc">{item.desc}</p>
               )}
+
+              {(item.paperUrl || item.repoUrl) && (
+                <div className="exp-actions">
+                  {item.paperUrl && (
+                    <a
+                      href={item.paperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="exp-action-btn exp-action-btn--primary"
+                    >
+                      <Icon name="file" size={14} />
+                      <span>{item.paperLabel || 'Open Paper (PDF)'}</span>
+                      <Icon name="external-link" size={13} />
+                    </a>
+                  )}
+                  {item.repoUrl && (
+                    <a
+                      href={item.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="exp-action-btn"
+                    >
+                      <Icon name="github" size={14} />
+                      <span>GitHub Repo</span>
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </motion.article>
         );
