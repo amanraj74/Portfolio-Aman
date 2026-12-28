@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { profile, navLinks } from '../data.js';
 import ThemeToggle from './ThemeToggle.jsx';
+import { Icon } from './Icon.jsx';
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -17,6 +18,7 @@ export default function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
   }, [open]);
 
   useEffect(() => {
@@ -42,12 +44,27 @@ export default function Nav() {
                 end={link.href === '/'}
                 className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
               >
-                {link.label}
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        className="nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className="nav-link-label">{link.label}</span>
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
 
           <div className="nav-actions">
+            <a href={profile.resumeUrl} download className="nav-cv-btn" aria-label="Download resume PDF">
+              <Icon name="download" size={14} />
+              <span>CV</span>
+            </a>
             <ThemeToggle />
             <button
               type="button"
@@ -91,6 +108,18 @@ export default function Nav() {
                 </NavLink>
               </motion.div>
             ))}
+            <motion.a
+              href={profile.resumeUrl}
+              download
+              className="btn btn-primary"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.32 }}
+              onClick={() => setOpen(false)}
+            >
+              <Icon name="download" size={16} />
+              Download Resume (PDF)
+            </motion.a>
           </motion.nav>
         )}
       </AnimatePresence>

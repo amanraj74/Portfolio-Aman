@@ -7,7 +7,7 @@ export default function Cursor() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isTouch = window.matchMedia('(hover: none)').matches;
+    const isTouch = window.matchMedia('(hover: none) or (pointer: coarse)').matches;
     if (reduced || isTouch) return;
 
     const dot = dotRef.current;
@@ -20,13 +20,24 @@ export default function Cursor() {
     let ringY = mouseY;
     let dotX = mouseX;
     let dotY = mouseY;
+    let visible = false;
+
+    const setVisible = (v) => {
+      visible = v;
+      dot.style.opacity = v ? '1' : '0';
+      ring.style.opacity = v ? '1' : '0';
+    };
 
     const onMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      if (!visible) setVisible(true);
     };
 
-    const interactiveSelector = 'a, button, [role="button"], input, textarea, select, [data-cursor="hover"]';
+    const onLeave = () => setVisible(false);
+    const onEnter = () => setVisible(true);
+
+    const interactiveSelector = 'a, button, [role="button"], [data-cursor="hover"]';
     const onOver = (e) => {
       if (e.target.closest(interactiveSelector)) ring.dataset.hover = 'true';
     };
@@ -47,12 +58,16 @@ export default function Cursor() {
     raf = requestAnimationFrame(tick);
 
     window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+    document.addEventListener('mouseenter', onEnter);
     document.addEventListener('mouseover', onOver, { passive: true });
     document.addEventListener('mouseout', onOut, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
+      document.removeEventListener('mouseenter', onEnter);
       document.removeEventListener('mouseover', onOver);
       document.removeEventListener('mouseout', onOut);
     };
@@ -60,8 +75,8 @@ export default function Cursor() {
 
   return (
     <>
-      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
-      <div ref={ringRef} className="cursor-ring" data-hover="false" aria-hidden="true" />
+      <div ref={dotRef} className="cursor-dot" style={{ opacity: 0 }} aria-hidden="true" />
+      <div ref={ringRef} className="cursor-ring" data-hover="false" style={{ opacity: 0 }} aria-hidden="true" />
     </>
   );
 }

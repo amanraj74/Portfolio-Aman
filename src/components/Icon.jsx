@@ -119,6 +119,34 @@ export function Icon({ name, size = 18, ...props }) {
           <polyline points="9 18 15 12 9 6"/>
         </svg>
       );
+    case 'copy':
+      return (
+        <svg {...props20}>
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+      );
+    case 'check':
+      return (
+        <svg {...props20}>
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      );
+    case 'award':
+      return (
+        <svg {...props20}>
+          <circle cx="12" cy="8" r="6"/>
+          <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+        </svg>
+      );
+    case 'layers':
+      return (
+        <svg {...props20}>
+          <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+          <polyline points="2 17 12 22 22 17"/>
+          <polyline points="2 12 12 17 22 12"/>
+        </svg>
+      );
     case 'linkedin':
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" {...props}>

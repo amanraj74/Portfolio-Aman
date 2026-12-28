@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Nav from './Nav.jsx';
 import Footer from './Footer.jsx';
 import SmoothScroll from './SmoothScroll.jsx';
@@ -9,22 +10,25 @@ import BackToTop from './BackToTop.jsx';
 export default function Layout() {
   const location = useLocation();
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [location.pathname]);
+
   return (
     <>
+      <a href="#main" className="skip-link">Skip to content</a>
       <Cursor />
       <SmoothScroll />
       <Nav />
-      <AnimatePresence mode="wait">
-        <motion.main
-          key={location.pathname}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-        >
-          <Outlet />
-        </motion.main>
-      </AnimatePresence>
+      <motion.main
+        id="main"
+        key={location.pathname}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <Outlet />
+      </motion.main>
       <Footer />
       <BackToTop />
     </>
