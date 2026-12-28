@@ -90,12 +90,13 @@ export default function About() {
                     <Icon name="file" size={16} />
                     View resume
                   </MagneticLink>
-                  <MagneticLink href={profile.resumeUrl} download className="btn btn-secondary">
+                  <MagneticLink href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                    <Icon name="external-link" size={16} />
+                    Open PDF online
+                  </MagneticLink>
+                  <MagneticLink href={profile.resumeUrl} download className="btn btn-ghost">
                     <Icon name="download" size={16} />
                     Download PDF
-                  </MagneticLink>
-                  <MagneticLink to="/contact" className="btn btn-ghost">
-                    Get in touch
                   </MagneticLink>
                 </div>
               </div>

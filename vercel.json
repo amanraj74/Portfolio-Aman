@@ -18,6 +18,12 @@
       ]
     },
     {
+      "source": "/resume.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "inline" }
+      ]
+    },
+    {
       "source": "/favicon.svg",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, immutable" }

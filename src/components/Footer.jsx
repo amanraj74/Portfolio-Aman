@@ -36,7 +36,8 @@ export default function Footer() {
                 <li><a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               )}
               <li><a href={`mailto:${profile.email}`}>Email</a></li>
-              <li><a href={profile.resumeUrl} download>Resume (PDF)</a></li>
+              <li><a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">Open Resume (PDF)</a></li>
+              <li><a href={profile.resumeUrl} download>Download Resume</a></li>
             </ul>
           </div>
         </div>

@@ -189,14 +189,41 @@ export default function Contact() {
                     <span className="contact-channel-arrow"><Icon name="chevron-right" size={20} /></span>
                   </a>
 
-                  <a className="contact-channel" href={profile.resumeUrl} download>
-                    <span className="contact-channel-icon"><Icon name="file" size={18} /></span>
-                    <span className="contact-channel-text">
-                      <small>Resume</small>
-                      <strong>Download latest PDF</strong>
-                    </span>
-                    <span className="contact-channel-arrow"><Icon name="chevron-right" size={20} /></span>
-                  </a>
+                  <div className="contact-channel contact-channel-copyable">
+                    <a
+                      href={profile.resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-channel-main"
+                    >
+                      <span className="contact-channel-icon"><Icon name="file" size={18} /></span>
+                      <span className="contact-channel-text">
+                        <small>Resume (PDF)</small>
+                        <strong>Open latest online</strong>
+                      </span>
+                    </a>
+                    <div className="channel-dual-actions">
+                      <a
+                        href={profile.resumeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="channel-copy-btn"
+                        aria-label="Open resume PDF in a new tab"
+                      >
+                        <Icon name="external-link" size={14} />
+                        <span>Open</span>
+                      </a>
+                      <a
+                        href={profile.resumeUrl}
+                        download
+                        className="channel-copy-btn"
+                        aria-label="Download resume PDF"
+                      >
+                        <Icon name="download" size={14} />
+                        <span>PDF</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
                 <div style={{ marginTop: 'var(--space-12)', paddingTop: 'var(--space-6)', borderTop: '1px solid var(--border)' }}>

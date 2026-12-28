@@ -14,6 +14,7 @@ import { MagneticLink } from '../components/MagneticButton.jsx';
 import CountUp from '../components/CountUp.jsx';
 import { Icon } from '../components/Icon.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
+import ExperienceTimeline from '../components/ExperienceTimeline.jsx';
 
 export default function Home() {
   const heroRef = useRef(null);
@@ -25,6 +26,7 @@ export default function Home() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
   const featuredProjects = projects.filter((p) => p.featured);
+  const coreExperience = experience.filter((e) => e.core);
   const topAchievements = achievements.slice(0, 6);
 
   return (
@@ -64,12 +66,13 @@ export default function Home() {
                   View selected work
                   <Icon name="arrow-right" size={16} />
                 </MagneticLink>
-                <MagneticLink href={profile.resumeUrl} download className="btn-secondary">
-                  <Icon name="download" size={16} />
-                  Download resume
+                <MagneticLink href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  <Icon name="external-link" size={16} />
+                  Open resume
                 </MagneticLink>
-                <MagneticLink to="/contact" className="btn-ghost">
-                  Get in touch
+                <MagneticLink href={profile.resumeUrl} download className="btn-ghost">
+                  <Icon name="download" size={16} />
+                  Download PDF
                 </MagneticLink>
               </div>
               <div className="hero-social-row">
@@ -172,7 +175,7 @@ export default function Home() {
             <div className="section-header">
               <span className="eyebrow">Selected Work</span>
               <h2 className="section-title">Flagship AI/ML systems built end-to-end.</h2>
-              <p className="lead">Four systems from my latest resume — pairing rigorous evaluation, explainability, and production-ready FastAPI backends.</p>
+              <p className="lead">Six flagship builds across LLM agents, Indic voice RAG, research NLP, graph fraud detection, and full-stack AI products.</p>
             </div>
           </FadeIn>
 
@@ -224,40 +227,18 @@ export default function Home() {
         <div className="container">
           <FadeIn>
             <div className="section-header">
-              <span className="eyebrow">Experience</span>
+              <span className="eyebrow">Experience Timeline</span>
               <h2 className="section-title">Where I've shipped.</h2>
-              <p className="lead">Internships across AI evaluation, educational platforms, multilingual speech research, and enterprise software.</p>
+              <p className="lead">Latest to previous — internships across AI evaluation, educational platforms, multilingual speech research, and enterprise software.</p>
             </div>
           </FadeIn>
 
-          <StaggerReveal stagger={0.05} className="experience-list">
-            {experience.map((e, i) => (
-              <article className="experience-item" key={i}>
-                <div className="experience-period">
-                  <span>{e.period}</span>
-                  {e.location && <small className="experience-location">{e.location}</small>}
-                </div>
-                <div className="experience-body">
-                  <h3>{e.role}</h3>
-                  <div className="experience-org">
-                    {e.org}
-                    {e.projectTitle ? <span className="experience-project"> · {e.projectTitle}</span> : null}
-                  </div>
-                  <p className="experience-desc">{e.desc}</p>
-                  {e.highlights && (
-                    <div className="experience-tags">
-                      {e.highlights.map((h) => <span key={h}>{h}</span>)}
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))}
-          </StaggerReveal>
+          <ExperienceTimeline items={coreExperience} variant="compact" />
 
           <FadeIn delay={0.18}>
             <div className="text-center" style={{ marginTop: 'var(--space-10)' }}>
               <MagneticLink to="/resume" className="btn btn-secondary">
-                View full resume &amp; skill matrix
+                View full {experience.length}-role timeline &amp; skills
                 <Icon name="arrow-right" size={16} />
               </MagneticLink>
             </div>

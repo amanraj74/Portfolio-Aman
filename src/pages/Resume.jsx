@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   profile,
   experience,
-  additionalExperience,
   education,
   skillGroups,
   achievements,
@@ -10,6 +9,7 @@ import {
 import { TextReveal, FadeIn, StaggerReveal } from '../components/TextReveal.jsx';
 import { MagneticLink } from '../components/MagneticButton.jsx';
 import { Icon } from '../components/Icon.jsx';
+import ExperienceTimeline from '../components/ExperienceTimeline.jsx';
 
 export default function Resume() {
   const [copied, setCopied] = useState(false);
@@ -33,17 +33,23 @@ export default function Resume() {
             <TextReveal immediate delay={0.04} stagger={0.03}>AI/ML engineer with research depth.</TextReveal>
           </h1>
           <FadeIn immediate delay={0.14}>
-            <p>Interactive web version synchronized with my latest CV — LLM agents, RAG systems, multilingual speech AI, and production FastAPI backends.</p>
+            <p>Interactive web version synchronized with my latest CV — open the PDF online in a new tab or download it for ATS.</p>
           </FadeIn>
           <FadeIn immediate delay={0.2}>
             <div className="btn-group" style={{ justifyContent: 'flex-start', marginTop: 'var(--space-8)' }}>
-              <a href={profile.resumeUrl} download className="btn btn-primary">
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                <Icon name="external-link" size={16} />
+                Open PDF online
+              </a>
+              <a href={profile.resumeUrl} download className="btn btn-secondary">
                 <Icon name="download" size={16} />
                 Download PDF
               </a>
-              <button type="button" onClick={() => window.print()} className="btn btn-secondary">
-                Print page
-              </button>
               <MagneticLink to="/contact" className="btn btn-ghost">
                 Get in touch
               </MagneticLink>
@@ -58,65 +64,14 @@ export default function Resume() {
             <div>
               <FadeIn>
                 <div className="resume-section" id="experience">
-                  <h2><span className="num">01</span>Core Experience</h2>
+                  <h2><span className="num">01</span>Experience</h2>
                 </div>
               </FadeIn>
-              <StaggerReveal stagger={0.06}>
-                {experience.map((e, i) => (
-                  <article className={`resume-card ${e.featured ? 'resume-card--featured' : ''}`} key={i}>
-                    {e.featured && <span className="resume-card-flag">Featured</span>}
-                    <div className="resume-card-head">
-                      <div>
-                        <h3>{e.role}</h3>
-                        <div className="role">{e.org}{e.location ? ` · ${e.location}` : ''}</div>
-                        {e.projectTitle && (
-                          <div className="resume-card-title">{e.projectTitle}</div>
-                        )}
-                      </div>
-                      <div className="date">{e.period}</div>
-                    </div>
-                    {e.highlights && e.highlights.length > 0 && (
-                      <ul className="resume-highlights">
-                        {e.highlights.map((h) => <li key={h}>{h}</li>)}
-                      </ul>
-                    )}
-                    {e.bullets && e.bullets.length > 0 ? (
-                      <ul className="resume-bullets">
-                        {e.bullets.map((b, bi) => <li key={bi}>{b}</li>)}
-                      </ul>
-                    ) : (
-                      <p>{e.desc}</p>
-                    )}
-                  </article>
-                ))}
-              </StaggerReveal>
-
-              <FadeIn>
-                <div className="resume-section resume-section-spaced" id="additional">
-                  <h2><span className="num">02</span>Additional Experience &amp; Programs</h2>
-                </div>
-              </FadeIn>
-              <div className="compact-exp-grid">
-                {additionalExperience.map((e, i) => (
-                  <article className="compact-exp-card" key={i}>
-                    <div className="compact-exp-head">
-                      <span className="compact-exp-period">{e.period}</span>
-                    </div>
-                    <h3>{e.role}</h3>
-                    <div className="role">{e.org}</div>
-                    <p>{e.desc}</p>
-                    {e.highlights && (
-                      <ul className="resume-highlights" style={{ marginBottom: 0, marginTop: 'var(--space-4)' }}>
-                        {e.highlights.map((h) => <li key={h}>{h}</li>)}
-                      </ul>
-                    )}
-                  </article>
-                ))}
-              </div>
+              <ExperienceTimeline items={experience} variant="full" />
 
               <FadeIn>
                 <div className="resume-section resume-section-spaced" id="education">
-                  <h2><span className="num">03</span>Education</h2>
+                  <h2><span className="num">02</span>Education</h2>
                 </div>
               </FadeIn>
               <StaggerReveal stagger={0.06}>
@@ -136,7 +91,7 @@ export default function Resume() {
 
               <FadeIn>
                 <div className="resume-section resume-section-spaced" id="skills">
-                  <h2><span className="num">04</span>Technical Skills</h2>
+                  <h2><span className="num">03</span>Technical Skills</h2>
                 </div>
               </FadeIn>
               <div className="skill-matrix">
@@ -154,7 +109,7 @@ export default function Resume() {
 
               <FadeIn>
                 <div className="resume-section resume-section-spaced" id="achievements">
-                  <h2><span className="num">05</span>Awards &amp; Achievements</h2>
+                  <h2><span className="num">04</span>Awards &amp; Achievements</h2>
                 </div>
               </FadeIn>
               <div className="achievements-grid">
@@ -174,11 +129,22 @@ export default function Resume() {
               <aside className="resume-aside">
                 <div className="download-card">
                   <h3>ATS-Ready PDF</h3>
-                  <p>Updated December 2026 — formatted for recruiters and engineering teams.</p>
-                  <a href={profile.resumeUrl} download className="btn btn-primary">
-                    <Icon name="download" size={16} />
-                    Download resume
-                  </a>
+                  <p>Updated December 2026 — open online or download directly.</p>
+                  <div className="download-card-actions">
+                    <a
+                      href={profile.resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      <Icon name="external-link" size={15} />
+                      Open PDF online
+                    </a>
+                    <a href={profile.resumeUrl} download className="btn btn-secondary">
+                      <Icon name="download" size={15} />
+                      Download PDF
+                    </a>
+                  </div>
                 </div>
 
                 <div className="aside-card">
@@ -218,11 +184,10 @@ export default function Resume() {
                 <div className="aside-card resume-jump-card">
                   <h3>Sections</h3>
                   <nav className="resume-jump-links" aria-label="Resume sections">
-                    <a href="#experience" onClick={(e) => { e.preventDefault(); document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }); }}>01 Core Experience</a>
-                    <a href="#additional" onClick={(e) => { e.preventDefault(); document.getElementById('additional')?.scrollIntoView({ behavior: 'smooth' }); }}>02 Additional Roles</a>
-                    <a href="#education" onClick={(e) => { e.preventDefault(); document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' }); }}>03 Education</a>
-                    <a href="#skills" onClick={(e) => { e.preventDefault(); document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }); }}>04 Technical Skills</a>
-                    <a href="#achievements" onClick={(e) => { e.preventDefault(); document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' }); }}>05 Achievements</a>
+                    <a href="#experience" onClick={(e) => { e.preventDefault(); document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }); }}>01 Experience ({experience.length})</a>
+                    <a href="#education" onClick={(e) => { e.preventDefault(); document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' }); }}>02 Education</a>
+                    <a href="#skills" onClick={(e) => { e.preventDefault(); document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }); }}>03 Technical Skills</a>
+                    <a href="#achievements" onClick={(e) => { e.preventDefault(); document.getElementById('achievements')?.scrollIntoView({ behavior: 'smooth' }); }}>04 Achievements</a>
                   </nav>
                 </div>
               </aside>
